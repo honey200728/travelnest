@@ -20,10 +20,11 @@ const app = express();
 
 app.use(
   cors({
-    origin: [
-      "http://localhost:3000",
-      "https://travelnest-t7x1-2fz00ybx5-spirit17.vercel.app",
-    ],
+   origin: [
+  "http://localhost:3000",
+  "https://travelnest-t7x1-2fz00ybx5-spirit17.vercel.app",
+  "https://travelnest-delta.vercel.app",
+],
     credentials: true,
   })
 );
