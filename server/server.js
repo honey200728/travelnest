@@ -1,12 +1,10 @@
+
 const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
 
 dotenv.config();
-
-// Check that .env is loading
-console.log("JWT_SECRET:", process.env.JWT_SECRET);
 
 // Database Connection
 const connectDB = require("./config/db");
@@ -15,26 +13,43 @@ connectDB();
 const app = express();
 
 // =======================
-// Middleware
+// CORS CONFIGURATION
 // =======================
+
+const allowedOrigins = [
+  "http://localhost:3000",
+  "https://travelnest-t7x1.vercel.app",
+  "https://travelnest-t7x1-2fz00ybx5-spirit17.vercel.app",
+  "https://travelnest-delta.vercel.app",
+];
 
 app.use(
   cors({
-   origin: [
-  "http://localhost:3000",
-  "https://travelnest-t7x1-2fz00ybx5-spirit17.vercel.app",
-  "https://travelnest-delta.vercel.app",
-],
+    origin: function (origin, callback) {
+      // Allow requests without an origin (e.g. Postman)
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        console.log("Blocked by CORS:", origin);
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
     credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
+
+// =======================
+// MIDDLEWARE
+// =======================
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
 // =======================
-// Routes
+// ROUTES
 // =======================
 
 const authRoutes = require("./routes/authRoutes");
@@ -48,15 +63,15 @@ app.use("/api/admin", adminRoutes);
 app.use("/api/properties", propertyRoutes);
 
 // =======================
-// Home Route
+// HOME ROUTE
 // =======================
 
 app.get("/", (req, res) => {
-  res.send("🚀 TravelNest API Running Successfully...");
+  res.send("TravelNest API Running Successfully!");
 });
 
 // =======================
-// 404 Route
+// 404 ROUTE
 // =======================
 
 app.use((req, res) => {
@@ -67,11 +82,11 @@ app.use((req, res) => {
 });
 
 // =======================
-// Global Error Handler
+// GLOBAL ERROR HANDLER
 // =======================
 
 app.use((err, req, res, next) => {
-  console.error(err.stack);
+  console.error("Server Error:", err);
 
   res.status(500).json({
     success: false,
@@ -80,11 +95,11 @@ app.use((err, req, res, next) => {
 });
 
 // =======================
-// Server
+// SERVER
 // =======================
 
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
+  console.log(`TravelNest Server running on port ${PORT}`);
 });
