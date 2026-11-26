@@ -1,3 +1,4 @@
+
 import "./MyBookings.css";
 import { useEffect, useState } from "react";
 import API from "../../services/api";
@@ -5,19 +6,14 @@ import { toast } from "react-toastify";
 import Navbar from "../../components/Navbar/Navbar";
 
 function MyBookings() {
-
   const [bookings, setBookings] = useState([]);
 
   const user = JSON.parse(localStorage.getItem("user"));
-
   const userId = user?.id || user?._id;
 
   useEffect(() => {
-
     const fetchBookings = async () => {
-
       try {
-
         const res = await API.get(
           `/bookings/my-bookings/${userId}`
         );
@@ -27,25 +23,18 @@ function MyBookings() {
         );
 
         setBookings(activeBookings);
-
       } catch (err) {
-
         console.log(err);
-
         toast.error("Unable to load bookings");
-
       }
-
     };
 
     if (userId) {
       fetchBookings();
     }
-
   }, [userId]);
 
   const cancelBooking = async (id) => {
-
     const confirmCancel = window.confirm(
       "Are you sure you want to cancel this booking?"
     );
@@ -53,7 +42,6 @@ function MyBookings() {
     if (!confirmCancel) return;
 
     try {
-
       await API.put(`/bookings/cancel/${id}`);
 
       toast.success("Booking Cancelled Successfully");
@@ -61,110 +49,94 @@ function MyBookings() {
       setBookings((prev) =>
         prev.filter((booking) => booking._id !== id)
       );
-
     } catch (err) {
-
       console.log(err);
-
       toast.error("Failed to cancel booking");
-
     }
-
   };
 
   return (
-
     <>
       <Navbar />
 
-      <div className="my-bookings">
+      <main className="my-bookings-page">
 
-        <h1>My Bookings</h1>
+        <h1 className="my-bookings-heading">
+          My Bookings
+        </h1>
 
-        {
-
-          bookings.length === 0 ?
-
-          <div className="empty-bookings">
-
+        {bookings.length === 0 ? (
+          <div className="my-bookings-empty">
             <h2>No Active Bookings</h2>
-
-            <p>
-              You don't have any active bookings.
-            </p>
-
+            <p>You don't have any active bookings.</p>
           </div>
+        ) : (
+          <div className="my-bookings-list">
 
-          :
+            {bookings.map((booking) => (
+              <div
+                className="my-booking-item"
+                key={booking._id}
+              >
 
-          bookings.map((booking) => (
+                <div className="my-booking-image">
+                  <img
+                    src={booking.propertyImage}
+                    alt={booking.propertyName}
+                  />
+                </div>
 
-            <div
-              className="booking-card"
-              key={booking._id}
-            >
+                <div className="my-booking-info">
 
-              <img
-                src={booking.propertyImage}
-                alt={booking.propertyName}
-              />
+                  <h2>{booking.propertyName}</h2>
 
-              <div className="booking-info">
+                  <p>
+                    <b>Booking ID:</b> {booking.bookingId}
+                  </p>
 
-                <h2>{booking.propertyName}</h2>
+                  <p>
+                    <b>Location:</b> {booking.location}
+                  </p>
 
-                <p>
-                  <b>Booking ID:</b> {booking.bookingId}
-                </p>
+                  <p>
+                    <b>Check In:</b> {booking.checkIn}
+                  </p>
 
-                <p>
-                  <b>Location:</b> {booking.location}
-                </p>
+                  <p>
+                    <b>Check Out:</b> {booking.checkOut}
+                  </p>
 
-                <p>
-                  <b>Check In:</b> {booking.checkIn}
-                </p>
+                  <p>
+                    <b>Guests:</b> {booking.guests}
+                  </p>
 
-                <p>
-                  <b>Check Out:</b> {booking.checkOut}
-                </p>
+                  <p>
+                    <b>Payment:</b> {booking.paymentMethod}
+                  </p>
 
-                <p>
-                  <b>Guests:</b> {booking.guests}
-                </p>
+                  <h3>₹ {booking.totalAmount}</h3>
 
-                <p>
-                  <b>Payment:</b> {booking.paymentMethod}
-                </p>
+                  <span className="my-booking-confirmed">
+                    Confirmed
+                  </span>
 
-                <h3>
-                  ₹ {booking.totalAmount}
-                </h3>
+                  <button
+                    onClick={() => cancelBooking(booking._id)}
+                  >
+                    Cancel Booking
+                  </button>
 
-                <span className="confirmed">
-                  Confirmed
-                </span>
-
-                <button
-                  onClick={() => cancelBooking(booking._id)}
-                >
-                  Cancel Booking
-                </button>
+                </div>
 
               </div>
+            ))}
 
-            </div>
+          </div>
+        )}
 
-          ))
-
-        }
-
-      </div>
-
+      </main>
     </>
-
   );
-
 }
 
 export default MyBookings;
