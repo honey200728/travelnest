@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 
 const bookingSchema = new mongoose.Schema(
@@ -14,11 +15,25 @@ const bookingSchema = new mongoose.Schema(
       required: true,
     },
 
-    // CHANGE THIS
     propertyId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Property",
       required: true,
+    },
+
+    fullName: {
+      type: String,
+      required: true,
+    },
+
+    phone: {
+      type: String,
+      required: true,
+    },
+
+    email: {
+      type: String,
+      default: "",
     },
 
     propertyName: {
@@ -28,10 +43,12 @@ const bookingSchema = new mongoose.Schema(
 
     propertyImage: {
       type: String,
+      default: "",
     },
 
     location: {
       type: String,
+      default: "",
     },
 
     checkIn: {
@@ -51,7 +68,25 @@ const bookingSchema = new mongoose.Schema(
 
     paymentMethod: {
       type: String,
+      enum: [
+        "UPI",
+        "Credit Card",
+        "Debit Card",
+        "Net Banking",
+        "Cash",
+      ],
       required: true,
+    },
+
+    paymentStatus: {
+      type: String,
+      enum: ["Demo Paid", "Pending", "Refunded"],
+      default: "Pending",
+    },
+
+    paymentReference: {
+      type: String,
+      default: null,
     },
 
     totalAmount: {
@@ -61,6 +96,7 @@ const bookingSchema = new mongoose.Schema(
 
     status: {
       type: String,
+      enum: ["Confirmed", "Cancelled"],
       default: "Confirmed",
     },
   },

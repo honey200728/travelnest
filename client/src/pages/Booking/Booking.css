@@ -174,3 +174,70 @@
 }
 
 }
+
+
+/* ================= PAYMENT DETAILS ================= */
+
+.payment-details {
+    margin: 20px 0;
+    padding: 22px;
+    background: #fff8f9;
+    border: 1px solid #ffd5dd;
+    border-radius: 15px;
+}
+
+.payment-details h3 {
+    color: #ff385c;
+    margin: 0 0 15px;
+}
+
+.payment-details label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+.payment-details input,
+.payment-details select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    background: white;
+}
+
+.payment-details input:focus,
+.payment-details select:focus {
+    border-color: #ff385c;
+}
+
+.card-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.payment-options label.selected {
+    border: 1px solid #ff385c;
+    background: #fff3f5;
+}
+
+.payment-options label input[type="radio"] {
+    width: auto;
+    accent-color: #ff385c;
+}
+
+.demo-note {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+@media(max-width: 500px) {
+    .card-fields {
+        grid-template-columns: 1fr;
+    }
+}
